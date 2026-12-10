@@ -1,5 +1,5 @@
 ---
-name: web-app-builder
+name: webapp-builder
 description: Clone an existing web application using HTML, CSS, and native HTML controls with a three-section top bar and bottom bar, light/dark theme tokens, gated plan approval, post-approval clarifying questions, and a strict 9/10 self-rating gate. Use when asked to clone or rebuild a web app with these layout, theme, planning, and quality-rating rules.
 ---
 
@@ -22,14 +22,13 @@ Use this skill when the user asks to:
 
 2. **Ask Questions After Approval:** Once the user approves the plan, ask focused questions to clarify missing details (target app or layout reference, sections or panels, native HTML controls, and data/content scope) before generating the implementation.
 
-3. **Build Layout and Bars:** Implement the page using HTML, CSS, and native HTML elements (such as `<details>`, `<summary>`, `<dialog>`, `<input>`, `<select>`, and `<button>`).
+3. **Build Layout and Bars:** Implement the page using HTML, CSS, and native HTML elements (such as `<details>`, `<summary>`, `<dialog>`, `<input>`, `<select>`, and `<button>`). Check the `## reference` section in this file for external references before writing layout CSS.
 
 - Divide both the top bar and bottom bar into three invisible sections (left, middle/center, and right) to align content names and controls cleanly.
 - Keep the top bar sticky and static in position so it remains visible and does not scroll horizontally with the page content.
 - Place a scrollable bottom bar at the end of the flow while keeping it anchored at the bottom by default when content is not overflowing, and hiding it when content overflows.
 
-4. **Apply Light and Dark Theme Tokens:** Support toggling between light and dark modes (`data-theme="dark"`) using the exact CSS custom properties below:
-
+4. **Apply Light and Dark Theme Tokens:** Support toggling between light and dark modes (`data-theme="dark"`) using the exact CSS custom properties below (check the `## reference` section for external references):
 ```css
 :root {
   --bg-canvas: #f6f8fa;
@@ -79,8 +78,7 @@ Use this skill when the user asks to:
   --shadow-overlay: 0 8px 24px #010409;
 }
 ```
-
-5. **Score Work and Enforce 9/10 Gate:** Rate the finished implementation out of 10 across layout structure, bar behavior, theme token accuracy, and native HTML usage. Do not consider the task done if the score is below 9; iterate and re-rate until the score is at least 9 out of 10.
+5. **Score Work and Enforce 9/10 Gate:** Rate the finished implementation out of 10 across layout structure, bar behavior, theme token accuracy, and native HTML usage by checking each requirement directly against the generated code. Do not consider the task done if the score is below 9; iterate and re-rate until the score is at least 9 out of 10.
 
 ## Gotchas
 
@@ -88,3 +86,6 @@ Use this skill when the user asks to:
 - Avoid em-dashes and en-dashes in copy or instructions; use hyphens or periods instead.
 - Test both overflowing and non-overflowing states so horizontal scrolling never moves the sticky top bar and the bottom bar follows its overflow rule.
 - Never mark work complete with a self-rating under 9/10.
+
+## reference
+- `/references/bar-layout-and-theme.md`
